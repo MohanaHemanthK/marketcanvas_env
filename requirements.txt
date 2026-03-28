@@ -1,0 +1,24 @@
+# MarketCanvas-Env — Python dependencies
+#
+# Core (required)
+Pillow>=9.0.0        # PIL image rendering and PNG export
+numpy>=1.21.0        # RGB array observation space
+#
+# RL environment interface (install one)
+gymnasium>=0.26.0    # Recommended: standard gymnasium API
+# gym>=0.26.0        # Legacy OpenAI Gym (fallback)
+# NOTE: The built-in shim (rl/spaces.py) is used automatically
+#       when neither gymnasium nor gym is installed.
+#
+# MCP server (required for Claude Desktop integration)
+mcp>=1.0.0           # Model Context Protocol Python SDK
+# NOTE: The built-in MCP implementation (mcp/protocol.py + mcp/server.py)
+#       implements the full JSON-RPC 2.0 / stdio wire protocol and is used
+#       automatically when the mcp SDK is not installed.
+#
+# MCP server transport (optional — for SSE/HTTP transport)
+uvicorn>=0.20.0      # ASGI server for SSE transport (not required for stdio)
+#
+# Testing (optional)
+pytest>=7.0.0        # Test runner
+# NOTE: tests/run_tests.py provides a pytest-free fallback runner.
